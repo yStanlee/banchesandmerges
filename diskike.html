@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Dislike Button</title>
+	<style>
+		.btn {
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+			padding: 8px 12px;
+			border: 1px solid #cfcfcf;
+			background: #fff;
+			border-radius: 6px;
+			cursor: pointer;
+			font-family: sans-serif;
+		}
+		.btn.disliked {
+			background: #ffecec;
+			border-color: #ff6b6b;
+			color: #c42a2a;
+		}
+		.count {
+			font-weight: 600;
+		}
+	</style>
+</head>
+<body>
+
+	<button id="dislikeBtn" class="btn" aria-pressed="false" title="Dislike">
+		<span id="icon">👎</span>
+		<span id="label">Dislike</span>
+		<span class="count" id="count">0</span>
+	</button>
+
+	<script>
+		(function(){
+			const btn = document.getElementById('dislikeBtn');
+			const countEl = document.getElementById('count');
+			let count = 0;
+			let active = false;
+
+			btn.addEventListener('click', function(){
+				active = !active;
+				if(active){
+					count += 1;
+					btn.classList.add('disliked');
+					btn.setAttribute('aria-pressed','true');
+				} else {
+					count = Math.max(0, count - 1);
+					btn.classList.remove('disliked');
+					btn.setAttribute('aria-pressed','false');
+				}
+				countEl.textContent = count;
+			});
+		})();
+	</script>
+
+</body>
+</html>
